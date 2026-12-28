@@ -181,13 +181,13 @@ header nav { gap:clamp(16px,2.2vw,40px) }
 .tools { margin-top:24px }
 .tools .action { width:auto }
 .more { gap:.45em }
-.more::after { content:'↗'; font-family:var(--body); font-size:.95em; flex:none; transition:transform var(--press) var(--ease) }
+.more::after { content:'';display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;background-color:currentColor;clip-path:polygon(12% 81%,75% 18%,28% 18%,28% 8%,92% 8%,92% 72%,82% 72%,82% 25%,19% 88%); font-family:var(--body); font-size:.95em; flex:none; transition:transform var(--press) var(--ease) }
 .stroke { width:clamp(60px,7vw,125px); display:block; stroke:currentColor; stroke-width:1.6; fill:none }
 .chapters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space); margin-block:var(--space) }
 .chapter > div { display:flex; flex-direction:row-reverse; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px }
 .chapter h2 { font-size:var(--sub) }
 .chapter a { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:46px; border-top:var(--hair); font-size:var(--link); padding-block:6px }
-.chapter a::after { content:'↗'; opacity:.6 }
+.chapter a::after { content:'';display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;background-color:currentColor;clip-path:polygon(12% 81%,75% 18%,28% 18%,28% 8%,92% 8%,92% 72%,82% 72%,82% 25%,19% 88%); opacity:.6 }
 .chapter a[aria-current] { font-weight:600; text-decoration:underline }
 .chapter .stroke { width:min(6vw,94px) }
 #contents { width:min(1120px,94vw); max-width:none; padding:16px var(--space) 0 }
@@ -486,3 +486,18 @@ details p { padding-bottom:16px; max-width:62ch }
 @keyframes enter { from { clip-path:polygon(0 0,93% 0,73% 100%,0 100%); opacity:.5 } to { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); opacity:1 } }
 @keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 @keyframes underline { from { transform:translateY(12px) } to { transform:none } }
+
+/* Directional icons use the surrounding ink and scale with the label. */
+.id-arrow {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  flex:none;
+  vertical-align:-.12em;
+  background-color:currentColor;
+  clip-path:polygon(5% 45%,77% 45%,48% 16%,55% 9%,96% 50%,55% 91%,48% 84%,77% 55%,5% 55%);
+}
+.id-arrow.id-left { rotate:180deg }
+.id-arrow.id-up { rotate:-90deg }
+.id-arrow.id-down { rotate:90deg }
+.id-arrow.id-diagonal { clip-path:polygon(12% 81%,75% 18%,28% 18%,28% 8%,92% 8%,92% 72%,82% 72%,82% 25%,19% 88%) }
